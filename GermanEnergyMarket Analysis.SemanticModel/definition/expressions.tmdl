@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\User\Documents\Study\Power BI\energy-market-powerbi\data\" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type any]
+	lineageTag: 320f6f9e-0d66-450c-b5f7-d35bf2d8bf0d
+
+	annotation PBI_ResultType = Text
+

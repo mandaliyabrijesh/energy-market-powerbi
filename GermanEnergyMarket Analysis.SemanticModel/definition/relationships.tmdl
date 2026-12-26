@@ -1,0 +1,24 @@
+relationship 60f5ff54-eb83-4164-8a6e-a50483ccdbea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Market.hour_berlin
+	toColumn: LocalDateTable_9ff8fd2c-c183-4f60-96e2-4550d5ffdc0d.Date
+
+relationship 14fc4b7e-4914-4e14-9e31-7b0383ca8555
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Market.Date
+	toColumn: LocalDateTable_5294abbb-fef6-4491-b7a4-415ae3ebaebc.Date
+
+relationship dc5514cb-1ff8-4586-9f72-df1c646032c2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Generation.hour_berlin
+	toColumn: LocalDateTable_192fd130-d43f-4e11-a583-4502b6713af9.Date
+
+relationship 5c6bc030-1936-4eed-8c3f-cb4391706458
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Generation.Date
+	toColumn: LocalDateTable_944846fd-ef63-4f9e-9a46-1a8ad334b085.Date
+
+relationship AutoDetected_49aad41a-a1b7-4c31-920c-2fe7bd65f571
+	fromColumn: Generation.series_id
+	toColumn: Series.series_id
+

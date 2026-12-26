@@ -1,0 +1,149 @@
+table Market
+	lineageTag: aae75057-1f4f-40c8-be00-94df856193d9
+
+	column hour_berlin
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 45f6b19b-9ca8-4605-afb6-e40e30018067
+		summarizeBy: none
+		sourceColumn: hour_berlin
+
+		variation Variation
+			isDefault
+			relationship: 60f5ff54-eb83-4164-8a6e-a50483ccdbea
+			defaultHierarchy: LocalDateTable_9ff8fd2c-c183-4f60-96e2-4550d5ffdc0d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column load_mwh
+		dataType: double
+		lineageTag: e199d51f-ef4e-4ab2-a42a-cffa9e4be599
+		summarizeBy: sum
+		sourceColumn: load_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_eur_mwh
+		dataType: double
+		lineageTag: 4ea12d1e-e459-4bb0-905c-aa69ab47720e
+		summarizeBy: sum
+		sourceColumn: price_eur_mwh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column renewable_share
+		dataType: double
+		lineageTag: 7c957b6b-78ff-494b-8d94-b2a4a484ff1d
+		summarizeBy: sum
+		sourceColumn: renewable_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column solar_mw
+		dataType: double
+		lineageTag: de011dc2-a95e-4b00-9769-00582d6e964d
+		summarizeBy: sum
+		sourceColumn: solar_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wind_mw
+		dataType: double
+		lineageTag: 1eaf5f5d-1a30-472b-a924-e4e9199f768d
+		summarizeBy: sum
+		sourceColumn: wind_mw
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_temperature_c
+		dataType: double
+		lineageTag: 762fa833-24fb-4cfd-9fa5-d65ab2df1140
+		summarizeBy: sum
+		sourceColumn: avg_temperature_c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_wind_speed_100m_kmh
+		dataType: double
+		lineageTag: d5f7f2eb-c7b3-4bd7-8f38-b1614f41db22
+		summarizeBy: sum
+		sourceColumn: avg_wind_speed_100m_kmh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_radiation_wm2
+		dataType: double
+		lineageTag: 72dbbbec-f295-420f-95fd-12e5b876284e
+		summarizeBy: sum
+		sourceColumn: avg_radiation_wm2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 05989978-f14a-4593-b735-a786dc635a8c
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 14fc4b7e-4914-4e14-9e31-7b0383ca8555
+			defaultHierarchy: LocalDateTable_5294abbb-fef6-4491-b7a4-415ae3ebaebc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: cd542b1c-6b3a-406f-8bc3-b14588c6a558
+		summarizeBy: sum
+		sourceColumn: Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Renewable Band'
+		dataType: string
+		lineageTag: 5f73d200-5318-442c-925d-b152e83f4991
+		summarizeBy: none
+		sourceColumn: Renewable Band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Market = m
+		mode: import
+		source =
+				let
+				    Source  = Parquet.Document(File.Contents(DataFolder & "fact_market_hourly.parquet")),
+				    Typed   = Table.TransformColumnTypes(Source, {{"hour_berlin", type datetime}}),
+				    AddDate = Table.AddColumn(Typed, "Date", each DateTime.Date([hour_berlin]), type date),
+				    AddHour = Table.AddColumn(AddDate, "Hour", each Time.Hour([hour_berlin]), Int64.Type),
+				    AddBand = Table.AddColumn(AddHour, "Renewable Band", each
+				        if [renewable_share] = null then null
+				        else if [renewable_share] < 0.3 then "1. under 30%"
+				        else if [renewable_share] < 0.5 then "2. 30-50%"
+				        else if [renewable_share] < 0.7 then "3. 50-70%"
+				        else "4. 70% and more", type text)
+				in
+				    AddBand
+
+	annotation PBI_ResultType = Table
+

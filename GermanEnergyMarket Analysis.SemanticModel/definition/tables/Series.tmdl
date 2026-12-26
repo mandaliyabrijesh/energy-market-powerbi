@@ -1,0 +1,38 @@
+table Series
+	lineageTag: e61b30a9-ecb1-4cb3-89ce-668ffac50d39
+
+	column series_id
+		dataType: string
+		lineageTag: 138c59ed-8406-455f-add0-09bf54b38a1e
+		summarizeBy: none
+		sourceColumn: series_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column series_name
+		dataType: string
+		lineageTag: 4d730aa5-8f49-4ab4-b1e1-8441581ac923
+		summarizeBy: none
+		sourceColumn: series_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 4bc4b42b-ff5b-4ac2-b6b3-83e0765fca33
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Series = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_series.parquet")),
+				    Proper = Table.TransformColumns(Source, {{"category", Text.Proper, type text}})
+				in
+				    Proper
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "GermanEnergyMarket Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2889fe27-db82-4e12-a798-46ce228a7034"
+  }
+}
