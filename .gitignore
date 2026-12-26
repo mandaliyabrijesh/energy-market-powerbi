@@ -1,0 +1,7 @@
+# data (exported from DE-1, recreated with the export script)
+data/*.parquet
+
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
