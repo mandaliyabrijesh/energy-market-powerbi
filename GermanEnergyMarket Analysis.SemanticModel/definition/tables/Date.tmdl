@@ -84,6 +84,22 @@ table Date
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Season]
+		sortByColumn: 'Season Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Season Number' =
+			
+			SWITCH (
+			    TRUE (),
+			    'Date'[Month Number] IN { 12, 1, 2 }, 1,
+			    'Date'[Month Number] IN { 3, 4, 5 }, 2,
+			    'Date'[Month Number] IN { 6, 7, 8 }, 3,
+			    4
+			)
+		formatString: 0
+		lineageTag: 9b4981a0-3dbc-4b6e-9790-13b8b8907c4c
+		summarizeBy: sum
 
 		annotation SummarizationSetBy = Automatic
 

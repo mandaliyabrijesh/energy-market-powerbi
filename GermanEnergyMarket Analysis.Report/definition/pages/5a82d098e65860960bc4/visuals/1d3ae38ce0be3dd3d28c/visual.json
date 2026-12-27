@@ -4,10 +4,10 @@
   "position": {
     "x": 972,
     "y": 304,
-    "z": 1,
+    "z": 1000,
     "height": 744,
     "width": 916,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "lineChart",
@@ -165,51 +165,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "1ed3a739416d9362a457",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Date"
-              }
-            },
-            "Property": "Year Month"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "6d42ff0008a6b402dcc7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Renewable Share"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "da0f05407014a05c72dc",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Renewable Share 12M Rolling"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

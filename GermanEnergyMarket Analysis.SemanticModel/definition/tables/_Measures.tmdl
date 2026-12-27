@@ -72,7 +72,10 @@ table _Measures
 
 	measure 'Negative Price Hours' =
 			
-			CALCULATE ( COUNTROWS ( Market ), KEEPFILTERS ( Market[price_eur_mwh] < 0 ) )
+			IF (
+			    NOT ISEMPTY ( Market ),
+			    CALCULATE ( COUNTROWS ( Market ), KEEPFILTERS ( Market[price_eur_mwh] < 0 ) ) + 0
+			)
 		formatString: #,0
 		lineageTag: c0358e56-6cd8-4ec9-97f7-b53e3b24cd14
 
@@ -183,6 +186,13 @@ table _Measures
 			
 			FORMAT ( [Negative Price Hours], "#,0" )
 		lineageTag: d8de154c-974f-45a7-bc6a-4f101f658c1f
+
+	measure 'Load TWh' =
+			
+			DIVIDE ( [Load MWh], 1000000 )
+		lineageTag: a06f914e-9e50-471f-bd55-99643f419e64
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	partition _Measures = m
 		mode: import

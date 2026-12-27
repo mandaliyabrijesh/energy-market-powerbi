@@ -4,10 +4,10 @@
   "position": {
     "x": 1356.9798068481123,
     "y": 23.599648814749781,
-    "z": 7,
+    "z": 7000,
     "height": 84.284460052677787,
     "width": 530.99209833187,
-    "tabOrder": 7
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "advancedSlicerVisual",
@@ -158,6 +158,11 @@
           }
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "Year",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   }

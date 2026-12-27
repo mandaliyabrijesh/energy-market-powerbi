@@ -4,10 +4,10 @@
   "position": {
     "x": 32,
     "y": 120,
-    "z": 2,
+    "z": 2000,
     "height": 160,
     "width": 446,
-    "tabOrder": 2
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -82,23 +82,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "5bb85cdcb457d5219250",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Generation TWh"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
