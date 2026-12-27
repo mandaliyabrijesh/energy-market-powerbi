@@ -3,6 +3,7 @@ table Market
 
 	column hour_berlin
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: 45f6b19b-9ca8-4605-afb6-e40e30018067
 		summarizeBy: none
@@ -12,6 +13,8 @@ table Market
 			isDefault
 			relationship: 60f5ff54-eb83-4164-8a6e-a50483ccdbea
 			defaultHierarchy: LocalDateTable_9ff8fd2c-c183-4f60-96e2-4550d5ffdc0d.'Date Hierarchy'
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -27,23 +30,21 @@ table Market
 
 	column price_eur_mwh
 		dataType: double
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
 		lineageTag: 4ea12d1e-e459-4bb0-905c-aa69ab47720e
 		summarizeBy: sum
 		sourceColumn: price_eur_mwh
 
 		annotation SummarizationSetBy = Automatic
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	column renewable_share
 		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 7c957b6b-78ff-494b-8d94-b2a4a484ff1d
 		summarizeBy: sum
 		sourceColumn: renewable_share
 
 		annotation SummarizationSetBy = Automatic
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column solar_mw
 		dataType: double
@@ -97,15 +98,13 @@ table Market
 
 	column Date
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: 05989978-f14a-4593-b735-a786dc635a8c
 		summarizeBy: none
 		sourceColumn: Date
 
-		variation Variation
-			isDefault
-			relationship: 14fc4b7e-4914-4e14-9e31-7b0383ca8555
-			defaultHierarchy: LocalDateTable_5294abbb-fef6-4491-b7a4-415ae3ebaebc.'Date Hierarchy'
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -113,10 +112,13 @@ table Market
 
 	column Hour
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: cd542b1c-6b3a-406f-8bc3-b14588c6a558
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Hour
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

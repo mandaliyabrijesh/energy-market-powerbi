@@ -9,18 +9,19 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["DataFolder","Market","Generation","Series"]
+annotation PBI_QueryOrder = ["DataFolder","Market","Generation","Series","_Measures"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table Market
 ref table DateTableTemplate_f604afb5-471a-4fcf-af59-e56bd3df858a
 ref table LocalDateTable_9ff8fd2c-c183-4f60-96e2-4550d5ffdc0d
-ref table LocalDateTable_5294abbb-fef6-4491-b7a4-415ae3ebaebc
 ref table Generation
 ref table LocalDateTable_192fd130-d43f-4e11-a583-4502b6713af9
-ref table LocalDateTable_944846fd-ef63-4f9e-9a46-1a8ad334b085
 ref table Series
+ref table Date
+ref table Hour
+ref table _Measures
 
 ref cultureInfo en-US
 

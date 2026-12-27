@@ -1,0 +1,197 @@
+table _Measures
+	lineageTag: 3f8db03e-de16-422a-8f53-7b54a22b9ff0
+
+	measure 'Generation MWh' =
+			
+			CALCULATE (
+			    SUM ( Generation[mwh] ),
+			    KEEPFILTERS ( Series[category] IN { "Renewable", "Fossil", "Other" } )
+			)
+		formatString: #,0
+		lineageTag: a4bcff38-75fb-44fa-bbca-96bc41d11836
+
+	measure 'Renewable MWh' =
+			
+			CALCULATE ( SUM ( Generation[mwh] ), KEEPFILTERS ( Series[category] = "Renewable" ) )
+		formatString: #,0
+		lineageTag: 98d7202c-1e44-494e-9f51-f57fb0d4899f
+
+	measure 'Fossil MWh' =
+			
+			CALCULATE ( SUM ( Generation[mwh] ), KEEPFILTERS ( Series[category] = "Fossil" ) )
+		formatString: #,0
+		lineageTag: f6c8c78a-5e9b-4be0-91e2-5fd13df8d5da
+
+	measure 'Renewable Share' =
+			
+			DIVIDE ( [Renewable MWh], [Generation MWh] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3038c9bf-8fd0-475b-abe0-9947248edef2
+
+	measure 'Generation TWh' =
+			
+			DIVIDE ( [Generation MWh], 1000000 )
+		formatString: 0.0
+		lineageTag: 34d32d01-623f-4982-a069-42998dbb6f1f
+
+	measure 'Source Share' =
+			
+			DIVIDE (
+			    [Generation MWh],
+			    CALCULATE ( [Generation MWh], REMOVEFILTERS ( Series ) )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e991f984-eef2-4f95-901f-b7f698942553
+
+	measure 'Avg Price' =
+			
+			AVERAGE ( Market[price_eur_mwh] )
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: d31c39f2-dc5d-4dde-8514-85a8701b2414
+
+	measure 'Load MWh' =
+			
+			SUM ( Market[load_mwh] )
+		formatString: #,0
+		lineageTag: 35109376-37e6-498d-a8ae-887fb3fdf444
+
+	measure 'Load-Weighted Price' =
+			
+			DIVIDE (
+			    SUMX ( Market, Market[price_eur_mwh] * Market[load_mwh] ),
+			    SUM ( Market[load_mwh] )
+			)
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 707bc799-bbba-4219-95dc-72ca5f29cccb
+
+	measure Hours =
+			
+			COUNTROWS ( Market )
+		formatString: #,0
+		lineageTag: 2ef38c48-3426-49bd-8f52-31095551be7b
+
+	measure 'Negative Price Hours' =
+			
+			CALCULATE ( COUNTROWS ( Market ), KEEPFILTERS ( Market[price_eur_mwh] < 0 ) )
+		formatString: #,0
+		lineageTag: c0358e56-6cd8-4ec9-97f7-b53e3b24cd14
+
+	measure 'Negative Price Share' =
+			
+			DIVIDE ( [Negative Price Hours], [Hours] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d8b1b9ec-deba-48ca-b0ae-700b82be2c7e
+
+	measure 'Max Price' =
+			
+			MAX ( Market[price_eur_mwh] )
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 8792c024-691d-4c6c-835f-e73d3aa1d67f
+
+	measure 'Min Price' =
+			
+			MIN ( Market[price_eur_mwh] )
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 70730062-187a-4f99-b893-71dae167a0fc
+
+	measure 'Latest Data' =
+			
+			MAX ( Market[hour_berlin] )
+		formatString: General Date
+		lineageTag: 47b842da-eada-4ee8-a27a-4c547f2b17e3
+
+	measure 'Renewable Share YoY pp' =
+			
+			IF (
+			    NOT ISBLANK ( [Renewable Share PY] ),
+			    [Renewable Share] - [Renewable Share PY]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 11a4bbed-442d-43f2-b3f2-af694e1b059e
+
+	measure 'Renewable Share PY' =
+			
+			CALCULATE ( [Renewable Share], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5cb484c1-9075-4ba4-9376-776c933a1f1a
+
+	measure 'Avg Price PY' =
+			
+			CALCULATE ( [Avg Price], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 6fd57289-4457-40a2-a08e-07070120183e
+
+	measure 'Avg Price YoY %' =
+			
+			DIVIDE ( [Avg Price] - [Avg Price PY], [Avg Price PY] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 34ed4e40-a57b-4624-ac90-056887c71711
+
+	measure 'Generation YTD' =
+			
+			TOTALYTD ( [Generation MWh], 'Date'[Date] )
+		formatString: #,0
+		lineageTag: 10d85fa7-041b-45e7-8acf-16dfbf9da4c0
+
+	measure 'Renewable Share 12M Rolling' =
+			
+			VAR EndDate   = MAX ( 'Date'[Date] )
+			VAR FirstData = CALCULATE ( MIN ( Market[Date] ), REMOVEFILTERS ( 'Date' ) )
+			RETURN
+			    IF (
+			        EDATE ( FirstData, 11 ) <= EndDate,
+			        CALCULATE (
+			            [Renewable Share],
+			            DATESINPERIOD ( 'Date'[Date], EndDate, -12, MONTH )
+			        )
+			    )
+		lineageTag: 86654a00-078c-424e-90e0-f21421d65727
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Wind Speed km/h' =
+			
+			AVERAGE ( Market[avg_wind_speed_100m_kmh] )
+		formatString: 0.0
+		lineageTag: 072faf70-35c8-44c9-a1f4-059bae62bc72
+
+	measure 'Avg Radiation W/m2' =
+			
+			AVERAGE ( Market[avg_radiation_wm2] )
+		formatString: #,0
+		lineageTag: e53687bc-7082-4d37-b4ce-b9266aca441f
+
+	measure 'Avg Temperature C' =
+			
+			AVERAGE ( Market[avg_temperature_c] )
+		formatString: 0.0
+		lineageTag: 4ee6c14a-fc92-48e7-8873-8450c24f9295
+
+	measure 'Avg Wind Output MW' =
+			
+			AVERAGE ( Market[wind_mw] )
+		formatString: #,0
+		lineageTag: fbf7cd3f-2783-4de5-bfdc-c0b3a11b8f21
+
+	measure 'Avg Solar Output MW' =
+			
+			AVERAGE ( Market[solar_mw] )
+		formatString: #,0
+		lineageTag: 8205ec68-4882-41c4-901a-0a7c2aa39442
+
+	measure 'Negative Price Hours Label' =
+			
+			FORMAT ( [Negative Price Hours], "#,0" )
+		lineageTag: d8de154c-974f-45a7-bc6a-4f101f658c1f
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

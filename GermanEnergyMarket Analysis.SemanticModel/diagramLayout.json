@@ -10,8 +10,8 @@
       "nodes": [
         {
           "location": {
-            "x": 334,
-            "y": 25
+            "x": 351,
+            "y": 8.6833576931142034
           },
           "nodeIndex": "Generation",
           "nodeLineageTag": "0bc073ab-1e8a-4458-bbd0-59b34f9b374f",
@@ -19,12 +19,12 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 568,
-            "y": 25
+            "x": 551.03386924851213,
+            "y": 310.76693462425618
           },
           "nodeIndex": "Market",
           "nodeLineageTag": "aae75057-1f4f-40c8-be00-94df856193d9",
@@ -32,12 +32,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 50,
-            "y": 49
+            "x": 21.944038448096819,
+            "y": 32.432626899688429
           },
           "nodeIndex": "Series",
           "nodeLineageTag": "e61b30a9-ecb1-4cb3-89ce-668ffac50d39",
@@ -45,11 +45,50 @@
             "height": 152,
             "width": 234
           },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 57,
+            "y": 354.9333576931142
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "46c2c02f-11f5-4edf-95a5-c64a8df9dbf2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 650.0765922684426,
+            "y": 8.0500730793425888
+          },
+          "nodeIndex": "Hour",
+          "nodeLineageTag": "604bb62b-57a3-4dcb-a081-8b6fdf157f88",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 912.13255382034572,
+            "y": 252.04178846557102
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "3f8db03e-de16-422a-8f53-7b54a22b9ff0",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
           "zIndex": 0
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 81.938741253806441,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

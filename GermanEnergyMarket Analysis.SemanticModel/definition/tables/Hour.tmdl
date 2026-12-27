@@ -1,0 +1,48 @@
+table Hour
+	lineageTag: 604bb62b-57a3-4dcb-a081-8b6fdf157f88
+
+	column Hour
+		formatString: 0
+		lineageTag: b1df20ab-26e9-48f6-9a87-6d34a3028255
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hour]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Hour Label'
+		lineageTag: 89dd5d9b-3b46-4459-b7bf-9ebfd5ac0920
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Hour Label]
+		sortByColumn: Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day Part'
+		lineageTag: 95a65e27-8e5b-4c56-9950-22284e1a6db3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Day Part]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Hour = calculated
+		mode: import
+		source =
+				
+				VAR Hours = SELECTCOLUMNS ( GENERATESERIES ( 0, 23, 1 ), "Hour", [Value] )
+				RETURN
+				    ADDCOLUMNS (
+				        Hours,
+				        "Hour Label", FORMAT ( [Hour], "00" ) & ":00",
+				        "Day Part", SWITCH ( TRUE (),
+				            [Hour] < 6, "Night",
+				            [Hour] < 10, "Morning",
+				            [Hour] < 16, "Midday",
+				            [Hour] < 20, "Evening",
+				            "Night" )
+				    )
+
+	annotation PBI_Id = abb8db18cf8e496092fe51b32d706a4a
+

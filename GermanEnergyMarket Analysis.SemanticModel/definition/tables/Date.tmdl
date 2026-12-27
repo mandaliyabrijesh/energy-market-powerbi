@@ -1,0 +1,114 @@
+table Date
+	lineageTag: 46c2c02f-11f5-4edf-95a5-c64a8df9dbf2
+	dataCategory: Time
+
+	measure Measure
+		lineageTag: c0ea06ad-c9ef-4458-8a99-ff468aa2b149
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 80a7f1e5-e26d-4f12-9d51-7809ba65ba62
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 9bb2d1c9-3c68-46c2-9788-6e3048aea5dc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 5fc96859-c869-47af-a512-afda6c2274be
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 67ef6c63-4802-4859-b197-d791e676e33d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		lineageTag: 34dbfdcf-a7b9-4be0-b057-1d66a597a7a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Number'
+		formatString: 0
+		lineageTag: 038aeebf-da2a-470b-9083-f609b50e026d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Weekday Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: fbf794b2-809b-4514-aa9a-92ed25a0f105
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+		sortByColumn: 'Weekday Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: abaf5a35-2b3e-49cc-bcb3-6aa2dad9d743
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Is Weekend]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season
+		lineageTag: f00b12a1-2134-49f1-9f0a-b98437dd9f47
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Season]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source =
+				
+				VAR MinDate = MIN ( Market[Date] )
+				VAR MaxDate = MAX ( Market[Date] )
+				RETURN
+				    ADDCOLUMNS (
+				        CALENDAR ( DATE ( YEAR ( MinDate ), 1, 1 ), DATE ( YEAR ( MaxDate ), 12, 31 ) ),
+				        "Year", YEAR ( [Date] ),
+				        "Month Number", MONTH ( [Date] ),
+				        "Month", FORMAT ( [Date], "MMM" ),
+				        "Year Month", FORMAT ( [Date], "YYYY-MM" ),
+				        "Weekday Number", WEEKDAY ( [Date], 2 ),
+				        "Weekday", FORMAT ( [Date], "ddd" ),
+				        "Is Weekend", WEEKDAY ( [Date], 2 ) >= 6,
+				        "Season", SWITCH ( TRUE (),
+				            MONTH ( [Date] ) IN { 12, 1, 2 }, "Winter",
+				            MONTH ( [Date] ) IN { 3, 4, 5 }, "Spring",
+				            MONTH ( [Date] ) IN { 6, 7, 8 }, "Summer",
+				            "Autumn" )
+				    )
+
+	annotation PBI_Id = 37ed01d4865f4945ba02642f52f01be7
+

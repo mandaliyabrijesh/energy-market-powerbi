@@ -3,6 +3,7 @@ table Generation
 
 	column hour_berlin
 		dataType: dateTime
+		isHidden
 		formatString: General Date
 		lineageTag: ad3c4311-d188-4d82-9c6f-7a6ac2371fd2
 		summarizeBy: none
@@ -13,13 +14,18 @@ table Generation
 			relationship: dc5514cb-1ff8-4586-9f72-df1c646032c2
 			defaultHierarchy: LocalDateTable_192fd130-d43f-4e11-a583-4502b6713af9.'Date Hierarchy'
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column series_id
 		dataType: string
+		isHidden
 		lineageTag: 868540c3-a06c-4beb-bfc3-31e69629d6ea
 		summarizeBy: none
 		sourceColumn: series_id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -35,15 +41,13 @@ table Generation
 
 	column Date
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: 69e7e9a4-4f57-47df-8b68-4add7f357021
 		summarizeBy: none
 		sourceColumn: Date
 
-		variation Variation
-			isDefault
-			relationship: 5c6bc030-1936-4eed-8c3f-cb4391706458
-			defaultHierarchy: LocalDateTable_944846fd-ef63-4f9e-9a46-1a8ad334b085.'Date Hierarchy'
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -51,10 +55,13 @@ table Generation
 
 	column Hour
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 66af2799-bcb1-459d-90c0-608257267799
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Hour
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

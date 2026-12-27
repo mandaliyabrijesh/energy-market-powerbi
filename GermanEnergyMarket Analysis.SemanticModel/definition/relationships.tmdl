@@ -3,22 +3,28 @@ relationship 60f5ff54-eb83-4164-8a6e-a50483ccdbea
 	fromColumn: Market.hour_berlin
 	toColumn: LocalDateTable_9ff8fd2c-c183-4f60-96e2-4550d5ffdc0d.Date
 
-relationship 14fc4b7e-4914-4e14-9e31-7b0383ca8555
-	joinOnDateBehavior: datePartOnly
-	fromColumn: Market.Date
-	toColumn: LocalDateTable_5294abbb-fef6-4491-b7a4-415ae3ebaebc.Date
-
 relationship dc5514cb-1ff8-4586-9f72-df1c646032c2
 	joinOnDateBehavior: datePartOnly
 	fromColumn: Generation.hour_berlin
 	toColumn: LocalDateTable_192fd130-d43f-4e11-a583-4502b6713af9.Date
 
-relationship 5c6bc030-1936-4eed-8c3f-cb4391706458
-	joinOnDateBehavior: datePartOnly
+relationship aec8a350-f402-7051-b7bc-d1254b322bdd
 	fromColumn: Generation.Date
-	toColumn: LocalDateTable_944846fd-ef63-4f9e-9a46-1a8ad334b085.Date
+	toColumn: Date.Date
 
-relationship AutoDetected_49aad41a-a1b7-4c31-920c-2fe7bd65f571
+relationship 3c18ca58-d335-b95b-e53e-9c25e81869a3
+	fromColumn: Market.Date
+	toColumn: Date.Date
+
+relationship a0fdd6a5-97d3-7d07-490e-d8f170fd8e00
+	fromColumn: Generation.Hour
+	toColumn: Hour.Hour
+
+relationship 86ced069-afad-0dea-5d41-e03473ae3d9b
+	fromColumn: Market.Hour
+	toColumn: Hour.Hour
+
+relationship 7cb21fe1-eb34-3cba-cd3f-e662603ac22e
 	fromColumn: Generation.series_id
 	toColumn: Series.series_id
 
